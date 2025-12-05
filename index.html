@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Transformation</title>
+</head>
+<body>
+  <div class="panel controls">
+    <h2 style="margin:0 0 10px">Letter Transformer</h2>
+    <div class="row"><label>Letter</label><input id="letterInput" type="text" maxlength="" value="F" style="width:70px;font-size:20px;padding:6px 10px"/></div>
+    <div class="row"><label>Font</label>
+      <select id="fontSelector">
+        <option value="system-ui" selected>System UI</option>
+        <option value="serif">Serif</option>
+        <option value="monospace">Monospace</option>
+        <option value="'Segoe UI', Roboto, 'Helvetica Neue', Arial">Segoe / Roboto</option>
+      </select>
+    </div>
+    <div class="row"><label>Size</label><input id="fontSize" type="range" min="40" max="500" value="200"><input id="fontSizeNum" type="number" min="40" max="500" value="200" style="width:84px"/></div>
+    <div class="row"><label>Color</label><input id="color" type="color" value="#7c3aed"></div>
+
+    <h3>Transform</h3>
+    <div class="row"><label>Translate X</label><input id="tx" type="range" min="-500" max="500" value="0"><input id="txn" type="number" value="0" style="width:84px"/></div>
+    <div class="row"><label>Translate Y</label><input id="ty" type="range" min="-500" max="500" value="0"><input id="tyn" type="number" value="0" style="width:84px"/></div>
+    <div class="row"><label>Scale X</label><input id="sx" type="range" min="0.1" max="5" step="0.01" value="1"><input id="sxn" type="number" step="0.01" value="1" style="width:84px"/></div>
+    <div class="row"><label>Scale Y</label><input id="sy" type="range" min="0.1" max="5" step="0.01" value="1"><input id="syn" type="number" step="0.01" value="1" style="width:84px"/></div>
+    <div class="row"><label>Rotate (deg)</label><input id="rot" type="range" min="-360" max="360" value="0"><input id="rotn" type="number" value="0" style="width:84px"/></div>
+    <div class="row"><label>Skew X (deg)</label><input id="kx" type="range" min="-80" max="80" value="0"><input id="kxn" type="number" value="0" style="width:84px"/></div>
+    <div class="row"><label>Skew Y (deg)</label><input id="ky" type="range" min="-80" max="80" value="0"><input id="kyn" type="number" value="0" style="width:84px"/></div>
+
+    <div class="row"><label>Transform Origin</label>
+      <select id="origin">
+        <option value="50% 50%">Center</option>
+        <option value="0% 0%">Top left</option>
+        <option value="100% 0%">Top right</option>
+        <option value="0% 100%">Bottom left</option>
+        <option value="100% 100%">Bottom right</option>
+      </select>
+    </div>
+
+    <div class="row"><label>Show grid</label><input id="gridCheck" type="checkbox"></div>
+
+    <button id="reset" class="reset-btn">Reset</button>
+  </div>
+
+  <div class="preview">
+    <div class="canvas" id="canvas">
+      <div class="gridlines" id="grid" style="display:none"></div>
+      <div id="letter" class="letter" draggable="false">F</div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

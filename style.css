@@ -1,0 +1,134 @@
+:root {
+  --bg: #0f172a;
+  --panel: #0b1220;
+  --accent: #7c3aed;
+  --muted: #94a3b8;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, Ui-sans-serif, system-ui, Segoe UI, Roboto,
+    "Helvetica Neue", Arial;
+}
+body {
+  display: flex;
+  gap: 18px;
+  padding: 18px;
+  background: linear-gradient(180deg, var(--bg) 0%, #071124 100%);
+  color: #e6eef8;
+}
+.panel {
+  width: 380px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(0, 0, 0, 0.04)
+  );
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.preview {
+  flex: 1;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  padding: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(0, 0, 0, 0.04)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.canvas {
+  width: 80%;
+  height: 80%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(0, 0, 0, 0.02)
+  );
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.letter {
+  font-weight: 800;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+  display: inline-block;
+}
+.controls h3 {
+  margin: 8px 0 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+label {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 88px;
+}
+input[type="range"] {
+  flex: 1;
+}
+input[type="number"],
+input[type="color"],
+input[type="text"],
+select {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 6px;
+  border-radius: 6px;
+  color: inherit;
+}
+.reset-btn {
+  display: block;
+  background: var(--accent);
+  margin: 10px auto 0;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+.small {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.gridlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+@media(max-width: 767px) {
+  body {
+    flex-direction: column;
+  }
+  .panel {
+    order: 2;
+  }
+}
